@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 mlruns/
 mlflow_artifacts/
+data/v2/
+data/v3/
