@@ -1,12 +1,8 @@
-# src/data_loader.py
 import pandas as pd
 import os
 
 def load_raw_data(file_path: str) -> pd.DataFrame:
-    """
-    Load the raw dataset from the given file path.
-    Supports both CSV and Excel (.xlsx) formats.
-    """
+
     if not os.path.exists(file_path):
         raise FileNotFoundError(f"Error: File not found at {file_path}")
         
@@ -15,18 +11,14 @@ def load_raw_data(file_path: str) -> pd.DataFrame:
     else:
         df = pd.read_csv(file_path)
         
-    print(f"✅ Data loaded successfully. Shape: {df.shape}")
+    print(f" Data loaded successfully. Shape: {df.shape}")
     return df
 
 if __name__ == "__main__":
-    # Get the absolute path of the directory where this script lives (src/)
     current_dir = os.path.dirname(os.path.abspath(__file__))
     
-    # Go up one level to the project root directory
     project_root = os.path.abspath(os.path.join(current_dir, ".."))
     
-    # Define the exact path to your file (update the filename if yours is different!)
-    # Put your exact file name here instead of 'Telco-Customer-Churn.xlsx' if it differs
     file_name = "Telco_customer_churn.xlsx" 
     path = os.path.join(project_root, "data", "v1", file_name)
     
