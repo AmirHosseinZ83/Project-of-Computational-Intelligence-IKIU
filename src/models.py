@@ -100,14 +100,28 @@ if __name__ == "__main__":
     if project_root not in sys.path:
         sys.path.append(project_root)
         
-    # Run the pipeline on v3 data
+    # Paths for both v2 and v3 datasets
+    v2_path = os.path.join(project_root, "data", "v2", "churn_v2.csv")
     v3_path = os.path.join(project_root, "data", "v3", "churn_v3.csv")
     
+    # 1. RUN FOR VERSION v2
+    print("\n" + "="*60 + "\n          RUNNING PIPELINE FOR DATA VERSION: v2\n" + "="*60)
     try:
-        if not os.path.exists(v3_path):
-            raise FileNotFoundError("Missing v3 data! Run feature_engineering.py first.")
-            
-        v3_df = pd.read_csv(v3_path)
-        run_modeling_pipeline(v3_df, data_version="v3")
+        if os.path.exists(v2_path):
+            v2_df = pd.read_csv(v2_path)
+            run_modeling_pipeline(v2_df, data_version="v2")
+        else:
+            print("Missing v2 data! Run preprocessing.py first.")
     except Exception as e:
-        print(f"An error occurred during modeling: {e}")
+        print(f"An error occurred during v2 modeling: {e}")
+
+    # 2. RUN FOR VERSION v3
+    print("\n" + "="*60 + "\n          RUNNING PIPELINE FOR DATA VERSION: v3\n" + "="*60)
+    try:
+        if os.path.exists(v3_path):
+            v3_df = pd.read_csv(v3_path)
+            run_modeling_pipeline(v3_df, data_version="v3")
+        else:
+            print("Missing v3 data! Run feature_engineering.py first.")
+    except Exception as e:
+        print(f"An error occurred during v3 modeling: {e}")
