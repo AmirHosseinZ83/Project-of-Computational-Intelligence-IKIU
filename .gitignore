@@ -6,3 +6,8 @@ mlruns/
 mlflow_artifacts/
 data/v2/
 data/v3/
+mlflow.db
+mlruns_artifacts/
+mlruns/
+__pycache__/
+*.pyc

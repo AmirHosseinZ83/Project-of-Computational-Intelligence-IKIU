@@ -30,7 +30,7 @@ def clean_data(df: pd.DataFrame, save_path: str) -> pd.DataFrame:
     id_cols_to_drop = [col for col in df_clean.columns if 'id' in col.lower() or 'customer' in col.lower()]
     if id_cols_to_drop:
         df_clean = df_clean.drop(columns=id_cols_to_drop)
-        print(f"🔹 Dropped ID columns: {id_cols_to_drop}")
+        print(f"[*] Dropped ID columns: {id_cols_to_drop}")
         
     # 3. Drop High-Cardinality and Data Leakage columns (Updated names without spaces)
     leakage_and_high_card = [
@@ -40,7 +40,7 @@ def clean_data(df: pd.DataFrame, save_path: str) -> pd.DataFrame:
     cols_to_drop = [col for col in leakage_and_high_card if col in df_clean.columns]
     if cols_to_drop:
         df_clean = df_clean.drop(columns=cols_to_drop)
-        print(f"🔹 Dropped leakage/high-cardinality columns: {cols_to_drop}")
+        print(f"[*] Dropped leakage/high-cardinality columns: {cols_to_drop}")
         
     # 4. Standardize the target variable (Churn) to 0 and 1
     for churn_col in ['Churn', 'ChurnValue', 'ChurnScore']:
@@ -56,7 +56,7 @@ def clean_data(df: pd.DataFrame, save_path: str) -> pd.DataFrame:
     # 5. Convert text categories to numbers using One-Hot Encoding
     categorical_cols = df_clean.select_dtypes(include=['object']).columns.tolist()
     if categorical_cols:
-        print(f"🔹 Columns to One-Hot Encode: {categorical_cols}")
+        print(f"[*] Columns to One-Hot Encode: {categorical_cols}")
         df_clean = pd.get_dummies(df_clean, columns=categorical_cols, drop_first=True)
     
     # Convert boolean columns to integers (1/0)
