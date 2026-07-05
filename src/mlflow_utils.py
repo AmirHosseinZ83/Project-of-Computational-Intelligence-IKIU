@@ -118,19 +118,23 @@ def log_experiment(
         return run_id
 
 
-def get_best_run(experiment_name: str = "Telco_Customer_Churn", metric: str = "roc_auc"):
-    # helper for the docker deployment step later
+def get_best_run(experiment_name: str = "Telco_Customer_Churn", metric: str = "roc_auc", data_version: str = None):
+    # helper for the docker deployment step - can filter to only look at
+    # runs trained on a specific dataset version (e.g. the latest one)
     client = mlflow.tracking.MlflowClient()
     experiment = client.get_experiment_by_name(experiment_name)
     if experiment is None:
         raise ValueError(f"Experiment '{experiment_name}' not found.")
 
+    filter_string = f"tags.data_version = '{data_version}'" if data_version else ""
+
     runs = client.search_runs(
         experiment_ids=[experiment.experiment_id],
+        filter_string=filter_string,
         order_by=[f"metrics.{metric} DESC"],
         max_results=1,
     )
     if not runs:
-        raise ValueError("No runs found for this experiment.")
+        raise ValueError("No runs found for this experiment/filter.")
 
     return runs[0]
